@@ -109,7 +109,7 @@ Requirements: an RTX 4090, a recent NVIDIA driver, Docker with the NVIDIA Contai
 Build the image and download the model once:
 
 ```bash
-docker build --tag ninfer-4090:sm89 .
+podman build --tag ninfer-4090:sm89 .
 NINFER_MODEL_DIR="$PWD/models" bash scripts/download-qwen38.sh
 ```
 
@@ -153,7 +153,7 @@ The E8 Conway-Sloane lattice KV mode (`rk4v4-e8`, ported from
 262,144-token context on 24 GB with 1.4 GiB to spare:
 
 ```bash
-docker run --rm --gpus all --publish 8080:8080 \
+docker run --rm --gpus all --publish 127.0.0.1:8080:8080 \
   --volume "$PWD/models:/workspace/models:ro" \
   ninfer-4090:sm89 \
   ninfer-serve models/qwen3_8_27b.ninfer \
@@ -174,7 +174,7 @@ code-detail retrieval through 260K tokens.
 ### Text-only, 168K context (INT8 KV, maximum precision)
 
 ```bash
-docker run --rm --gpus all --publish 8080:8080 \
+docker run --rm --gpus all --publish 127.0.0.1:8080:8080 \
   --volume "$PWD/models:/workspace/models:ro" \
   ninfer-4090:sm89 \
   ninfer-serve models/qwen3_8_27b.ninfer \
@@ -195,7 +195,7 @@ smaller scratchpad frees about 1.5 GiB, so the full native context fits next to
 vision on 4-bit keys:
 
 ```bash
-docker run --rm --gpus all --publish 8080:8080 \
+docker run --rm --gpus all --publish 127.0.0.1:8080:8080 \
   --volume "$PWD/models:/workspace/models:ro" \
   ninfer-4090:sm89 \
   ninfer-serve models/qwen3_8_27b.ninfer \
